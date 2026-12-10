@@ -297,6 +297,20 @@ La fréquence d'analyse IA domine donc le budget. Je recommande **1 à 2 cycles 
 
 L'estimation du brief (130 CHF/mois) se situe dans cette fourchette. Elle est réaliste à condition de limiter la fréquence des cycles IA et de ne pas acheter de données on-chain professionnelles.
 
+### 7.3 Variante économique (recommandée pour démarrer)
+
+Le dimensionnement du brief (8 vCPU, 32 Go) est prévu pour la cible finale. La version minimale n'en a pas besoin : 4 bougies par minute sur 4 marchés représentent environ 2 millions de lignes par an, soit quelques centaines de Mo.
+
+| Poste | Variante économique | CHF/mois |
+|---|---|---|
+| Serveur | Petit VPS (2 à 4 vCPU, 4 à 8 Go, 80 Go) **[estimation, tarif à vérifier]**. Autre option : un mini-PC d'occasion chez toi, environ 150 à 250 CHF une fois, plus 2 à 4 CHF d'électricité par mois. | 5 – 10 |
+| LLM | Agents spécialisés en **Python pur** (gratuit). Quand l'interprétation est nécessaire, Claude Haiku 5.5 (0,10 et 0,50 USD par million de jetons). Synthèse et contradicteur sur Sonnet 5.5, **1 cycle par jour**, via l'API Batch (−50 %) avec mise en cache des prompts. Environ 0,15 à 0,30 USD par cycle. | 0 – 8 |
+| Données | Sources publiques uniquement, sans nœud Bitcoin Core. | 0 |
+| Sauvegardes | Disque externe et/ou stockage objet chiffré (quelques Go). | 0 – 1 |
+| **Total** | | **≈ 5 – 20 CHF** |
+
+**Règle proposée :** aucune dépense LLM tant que les agents en Python pur n'ont pas produit au moins trois mois de prédictions évaluées. Le LLM n'est ajouté que s'il **améliore mesurablement** le score (Brier, calibration) par rapport à ces agents seuls. C'est le même principe que pour les stratégies : on paie pour ce qui a fait ses preuves.
+
 ---
 
 ## 8. Plan de développement
